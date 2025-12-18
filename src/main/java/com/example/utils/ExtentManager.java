@@ -3,17 +3,20 @@ package com.example.utils;
 import com.aventstack.extentreports.*;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
+import java.io.File;
+import java.util.Locale;
+
 public class ExtentManager {
 
     private static ExtentReports extent;
     private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
 
     public static void init() {
-
+        Locale.setDefault(Locale.ENGLISH);
         String reportDir = "reports";
         String reportPath = reportDir + "/extent-report.html";
 
-        new java.io.File(reportDir).mkdirs();
+        new File(reportDir).mkdirs();
 
         ExtentSparkReporter reporter =
                 new ExtentSparkReporter(reportPath);

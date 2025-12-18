@@ -1,6 +1,7 @@
 package com.example.core;
 
 import com.example.utils.ExtentManager;
+import com.example.utils.ExtentTestListener;
 import com.example.utils.TestContext;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
@@ -9,7 +10,7 @@ import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import java.lang.reflect.Method;
-
+@Listeners(ExtentTestListener.class)
 public class BaseTest {
 
     protected WebDriver driver;
@@ -17,6 +18,7 @@ public class BaseTest {
     @BeforeSuite
     public void beforeSuite() {
         ExtentManager.init();
+
     }
 
     @BeforeMethod
@@ -34,9 +36,10 @@ public class BaseTest {
     public void tearDown(ITestResult result) {
         if (result.getStatus() == ITestResult.FAILURE) {
             ExtentManager.getTest()
-                    .fail(result.getThrowable());
-        } else if (result.getStatus() == ITestResult.SUCCESS) {
-            ExtentManager.getTest().pass("Test Passed");
+                    .fail("Test Failed: " + result.getThrowable());
+        } else {
+            ExtentManager.getTest()
+                    .pass("Test Passed");
         }
         driver.quit();
     }

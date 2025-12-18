@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="n11 Automation Suite" verbose="1">
+
+    <test name="n11 E2E Tests">
+        <classes>
+            <class name="com.example.tests.N11EndToEndTest"/>
+        </classes>
+    </test>
+
+</suite>

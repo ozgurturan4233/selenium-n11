@@ -9,7 +9,6 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class N11EndToEndTest extends BaseTest {
-
     @Test
     public void n11_full_scenario() {
         ExtentManager.createTest("n11 1–16 Uçtan Uca Senaryo");

@@ -1,19 +1,42 @@
-# n11 Selenium Java E2E Otomasyon Projesi
+#  n11 E2E Selenium Automation Framework
 
-## Kapsam
-- 1–16 adımların TAMAMI
-- Login (Excel)
-- Favoriler
-- Sepet
-- Popup assertion
-- Pagination
-- Excel test sonucu
-- Extent Report
+Bu proje, **n11 e-ticaret senaryoları** için geliştirilmiş,  
+**Selenium + TestNG + Java** tabanlı,  
+**Excel & Extent Report destekli** uçtan uca (**E2E**) test otomasyon framework’üdür.
 
-## Çalıştırma
-1. login.xlsx içine n11 kullanıcı bilgilerini gir
-2. mvn test
+Amaç; **okunabilir, ölçeklenebilir ve raporlanabilir** bir test altyapısı oluşturmaktır.
 
-## Raporlar
-- Extent: src/test/resources/reports/ExtentReport.html
-- Excel: src/test/resources/testdata/test-result.xlsx
+---
+
+##  Kullanılan Teknolojiler
+
+- **Java 17**
+- **Selenium 4**
+- **TestNG**
+- **WebDriverManager**
+- **Apache POI** (Excel raporlama)
+- **Extent Reports (Spark)** – HTML rapor
+- **AspectJ** (`@Step` annotation ile step bazlı loglama)
+- 
+## Temel Özellikler
+
+### Step Bazlı Otomasyon
+- Tüm aksiyonlar **anlamlı step’ler** ile çalışır
+- `@Step` annotation sayesinde **tek merkezden** loglanır
+
+### Excel Raporlama
+- Her step **Excel’e otomatik yazılır**
+- Başarılı step → **Yeşil**
+- Hatalı step → **Kırmızı**
+- Dinamik step isimleri desteklenir
+
+### Extent HTML Report
+- Test bazlı detaylı HTML rapor
+- Step → Pass / Fail / Skip
+- Hata durumunda stacktrace desteği
+
+## Raporlar:
+- /reports/extent-report.html
+- src/test/resources/testdata/step-results ... .xlsx
+
+testng.xml üzerinden çalıştırmaya hazır.

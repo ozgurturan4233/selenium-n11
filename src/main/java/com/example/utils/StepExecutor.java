@@ -9,6 +9,9 @@ public class StepExecutor {
         try {
             action.run();
 
+            // Extent
+            ExtentManager.getTest()
+                    .pass("STEP: " + stepName);
             // Excel
             StepLogger.logStep(
                     testName,
@@ -17,12 +20,13 @@ public class StepExecutor {
                     null
             );
 
-            // Extent
-            ExtentManager.getTest()
-                    .pass("STEP: " + stepName);
 
         } catch (Throwable e) {
 
+            // Extent
+            ExtentManager.getTest()
+                    .fail("STEP FAILED: " + stepName)
+                    .fail(e);
             // Excel
             StepLogger.logStep(
                     testName,
@@ -30,11 +34,6 @@ public class StepExecutor {
                     "FAIL",
                     e.getMessage()
             );
-
-            // Extent
-            ExtentManager.getTest()
-                    .fail("STEP FAILED: " + stepName)
-                    .fail(e);
 
             throw e;
         }
